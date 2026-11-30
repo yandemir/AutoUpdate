@@ -1,0 +1,147 @@
+ CREATE TABLE [Bilgi];
+  ALTER TABLE [Bilgi] ADD COLUMN [ProgAdi] VARCHAR(50);
+  ALTER TABLE [Bilgi] ADD COLUMN [ProgName] VARCHAR(50);
+  ALTER TABLE [Bilgi] ADD COLUMN [UstYazi] VARCHAR(255);
+  ALTER TABLE [Bilgi] ADD COLUMN [AltYazi] VARCHAR(255);
+  ALTER TABLE [Bilgi] ADD COLUMN [Ver] VARCHAR(50);
+
+
+ CREATE TABLE [Doviz];
+  ALTER TABLE [Doviz] ADD COLUMN [Doviz] VARCHAR(5); NOT NULL 
+  ALTER TABLE [Doviz] ADD COLUMN [AcikAdi] VARCHAR(50);
+  ALTER TABLE [Doviz] ADD COLUMN [Sira] INTEGER;
+
+CREATE UNIQUE INDEX [PrimaryKey] ON [Doviz]( [Doviz] ) WITH PRIMARY;
+
+ CREATE TABLE [Kullanicilar];
+  ALTER TABLE [Kullanicilar] ADD COLUMN [Kullanici] VARCHAR(50);
+
+CREATE UNIQUE INDEX [PrimaryKey] ON [Kullanicilar]( [Kullanici] ) WITH PRIMARY;
+
+ CREATE TABLE [Kurlar];
+  ALTER TABLE [Kurlar] ADD COLUMN [Tarih] DATETIME;
+  ALTER TABLE [Kurlar] ADD COLUMN [Doviz] VARCHAR(5);
+  ALTER TABLE [Kurlar] ADD COLUMN [Kur1] REAL;
+  ALTER TABLE [Kurlar] ADD COLUMN [Kur2] REAL;
+  ALTER TABLE [Kurlar] ADD COLUMN [Kur3] REAL;
+  ALTER TABLE [Kurlar] ADD COLUMN [Kur4] REAL;
+
+CREATE INDEX [idDoviz] ON [Kurlar]( [Doviz] );
+CREATE INDEX [Kur2] ON [Kurlar]( [Kur2] );
+CREATE UNIQUE INDEX [PrimaryKey] ON [Kurlar]( [Tarih], [Doviz] ) WITH PRIMARY;
+
+ CREATE TABLE [Limanlar];
+  ALTER TABLE [Limanlar] ADD COLUMN [Liman] VARCHAR(50);
+  ALTER TABLE [Limanlar] ADD COLUMN [LimanAdi] VARCHAR(50);
+  ALTER TABLE [Limanlar] ADD COLUMN [Ulkesi] VARCHAR(50);
+
+CREATE UNIQUE INDEX [PrimaryKey] ON [Limanlar]( [Liman] ) WITH PRIMARY;
+
+ CREATE TABLE [MasrafLiman];
+  ALTER TABLE [MasrafLiman] ADD COLUMN [Liman] VARCHAR(50);
+
+CREATE UNIQUE INDEX [PrimaryKey] ON [MasrafLiman]( [Liman] ) WITH PRIMARY;
+
+ CREATE TABLE [MasrafTipleri];
+  ALTER TABLE [MasrafTipleri] ADD COLUMN [Masraf] VARCHAR(50);
+
+CREATE UNIQUE INDEX [PrimaryKey] ON [MasrafTipleri]( [Masraf] ) WITH PRIMARY;
+
+ CREATE TABLE [Sehirler];
+  ALTER TABLE [Sehirler] ADD COLUMN [Sehir] VARCHAR(50);
+  ALTER TABLE [Sehirler] ADD COLUMN [SehirAdi] VARCHAR(50);
+  ALTER TABLE [Sehirler] ADD COLUMN [Ulkesi] VARCHAR(50);
+
+CREATE UNIQUE INDEX [PrimaryKey] ON [Sehirler]( [Sehir] ) WITH PRIMARY;
+
+ CREATE TABLE [Sirket];
+  ALTER TABLE [Sirket] ADD COLUMN [SirketAdi] VARCHAR(100);
+  ALTER TABLE [Sirket] ADD COLUMN [Adres] VARCHAR(50);
+  ALTER TABLE [Sirket] ADD COLUMN [Tel1] VARCHAR(50);
+  ALTER TABLE [Sirket] ADD COLUMN [Tel2] VARCHAR(50);
+  ALTER TABLE [Sirket] ADD COLUMN [Fax] VARCHAR(50);
+  ALTER TABLE [Sirket] ADD COLUMN [Email] VARCHAR(100);
+  ALTER TABLE [Sirket] ADD COLUMN [Yetkili] VARCHAR(50);
+  ALTER TABLE [Sirket] ADD COLUMN [Notlar] VARCHAR(255);
+
+CREATE UNIQUE INDEX [PrimaryKey] ON [Sirket]( [SirketAdi] ) WITH PRIMARY;
+
+ CREATE TABLE [Subeler];
+  ALTER TABLE [Subeler] ADD COLUMN [SubeKodu] VARCHAR(50);
+  ALTER TABLE [Subeler] ADD COLUMN [SubeAdi] VARCHAR(50);
+  ALTER TABLE [Subeler] ADD COLUMN [SubeAdres] VARCHAR(50);
+  ALTER TABLE [Subeler] ADD COLUMN [SubeTel] VARCHAR(50);
+
+CREATE UNIQUE INDEX [PrimaryKey] ON [Subeler]( [SubeKodu] ) WITH PRIMARY;
+
+ CREATE TABLE [TCMB];
+  ALTER TABLE [TCMB] ADD COLUMN [K1] INTEGER;
+  ALTER TABLE [TCMB] ADD COLUMN [K2] INTEGER;
+  ALTER TABLE [TCMB] ADD COLUMN [K3] INTEGER;
+  ALTER TABLE [TCMB] ADD COLUMN [K4] INTEGER;
+
+
+ CREATE TABLE [TeklifAna];
+  ALTER TABLE [TeklifAna] ADD COLUMN [ID] COUNTER;
+  ALTER TABLE [TeklifAna] ADD COLUMN [Tipi] VARCHAR(50);
+  ALTER TABLE [TeklifAna] ADD COLUMN [Yili] DATETIME;
+  ALTER TABLE [TeklifAna] ADD COLUMN [TeklifNoKod] VARCHAR(10);
+  ALTER TABLE [TeklifAna] ADD COLUMN [TeklifNosu] INTEGER;
+  ALTER TABLE [TeklifAna] ADD COLUMN [TeklifNoRev] INTEGER;
+  ALTER TABLE [TeklifAna] ADD COLUMN [Sube] VARCHAR(50);
+  ALTER TABLE [TeklifAna] ADD COLUMN [Tarih] DATETIME;
+  ALTER TABLE [TeklifAna] ADD COLUMN [GecerlilikTarihi] DATETIME;
+  ALTER TABLE [TeklifAna] ADD COLUMN [Yaratan] VARCHAR(50);
+  ALTER TABLE [TeklifAna] ADD COLUMN [YaratmaTarihi] DATETIME;
+  ALTER TABLE [TeklifAna] ADD COLUMN [CikisSehir] VARCHAR(50);
+  ALTER TABLE [TeklifAna] ADD COLUMN [CikisLiman] VARCHAR(50);
+  ALTER TABLE [TeklifAna] ADD COLUMN [VarisSehir] VARCHAR(50);
+  ALTER TABLE [TeklifAna] ADD COLUMN [VarisLiman] VARCHAR(50);
+  ALTER TABLE [TeklifAna] ADD COLUMN [Hat] VARCHAR(50);
+  ALTER TABLE [TeklifAna] ADD COLUMN [FiyatK20] FLOAT;
+  ALTER TABLE [TeklifAna] ADD COLUMN [FiyatK40] FLOAT;
+  ALTER TABLE [TeklifAna] ADD COLUMN [FiyatK40HC] FLOAT;
+  ALTER TABLE [TeklifAna] ADD COLUMN [FiyatK1] FLOAT;
+  ALTER TABLE [TeklifAna] ADD COLUMN [FiyatK2] FLOAT;
+  ALTER TABLE [TeklifAna] ADD COLUMN [FiyatK3] FLOAT;
+  ALTER TABLE [TeklifAna] ADD COLUMN [OlcuK1] VARCHAR(10);
+  ALTER TABLE [TeklifAna] ADD COLUMN [OlcuK2] VARCHAR(10);
+  ALTER TABLE [TeklifAna] ADD COLUMN [OlcuK3] VARCHAR(10);
+  ALTER TABLE [TeklifAna] ADD COLUMN [Doviz] VARCHAR(5);
+  ALTER TABLE [TeklifAna] ADD COLUMN [LokalFabrika] FLOAT;
+  ALTER TABLE [TeklifAna] ADD COLUMN [LokFabDvz] VARCHAR(5);
+  ALTER TABLE [TeklifAna] ADD COLUMN [LokalLiman] FLOAT;
+  ALTER TABLE [TeklifAna] ADD COLUMN [LokLimDvz] VARCHAR(5);
+  ALTER TABLE [TeklifAna] ADD COLUMN [TransitSure] VARCHAR(50);
+  ALTER TABLE [TeklifAna] ADD COLUMN [TransitTipi] VARCHAR(50);
+  ALTER TABLE [TeklifAna] ADD COLUMN [Acente] VARCHAR(50);
+  ALTER TABLE [TeklifAna] ADD COLUMN [AcenteYetkili] VARCHAR(50);
+  ALTER TABLE [TeklifAna] ADD COLUMN [TeklifiAlan] VARCHAR(50);
+  ALTER TABLE [TeklifAna] ADD COLUMN [TeklifiAlanNotu] MEMO;
+
+CREATE INDEX [AcenteTeklifID] ON [TeklifAna]( [ID] );
+CREATE UNIQUE INDEX [PrimaryKey] ON [TeklifAna]( [ID] ) WITH PRIMARY;
+
+ CREATE TABLE [TeklifAnaMasraf];
+  ALTER TABLE [TeklifAnaMasraf] ADD COLUMN [ID] INTEGER;
+  ALTER TABLE [TeklifAnaMasraf] ADD COLUMN [Liman] VARCHAR(50);
+  ALTER TABLE [TeklifAnaMasraf] ADD COLUMN [Masraf] VARCHAR(50);
+  ALTER TABLE [TeklifAnaMasraf] ADD COLUMN [KdvOran] INTEGER;
+  ALTER TABLE [TeklifAnaMasraf] ADD COLUMN [Doviz] VARCHAR(5);
+  ALTER TABLE [TeklifAnaMasraf] ADD COLUMN [FiyatLiman] FLOAT;
+  ALTER TABLE [TeklifAnaMasraf] ADD COLUMN [FiyatFabrika] FLOAT;
+  ALTER TABLE [TeklifAnaMasraf] ADD COLUMN [FiyatLimanKDVli] FLOAT;
+  ALTER TABLE [TeklifAnaMasraf] ADD COLUMN [FiyatFabrikaKDVli] FLOAT;
+
+CREATE INDEX [ID] ON [TeklifAnaMasraf]( [ID] );
+CREATE UNIQUE INDEX [PrimaryKey] ON [TeklifAnaMasraf]( [ID], [Liman], [Masraf] ) WITH PRIMARY;
+-- Foreign Key Index will be created after with Constraints
+-- CREATE INDEX [TeklifAnaTeklifAnaMasraf] ON [TeklifAnaMasraf]( [ID] );
+
+ CREATE TABLE [Tipler];
+  ALTER TABLE [Tipler] ADD COLUMN [Tipi] VARCHAR(50);
+  ALTER TABLE [Tipler] ADD COLUMN [TeklifKodu] VARCHAR(50);
+  ALTER TABLE [Tipler] ADD COLUMN [Lock] BIT;
+
+CREATE UNIQUE INDEX [PrimaryKey] ON [Tipler]( [Tipi] ) WITH PRIMARY;
+

@@ -1,0 +1,20 @@
+ CREATE TABLE [Notlarimiz];
+  ALTER TABLE [Notlarimiz] ADD COLUMN [Id] COUNTER;
+  ALTER TABLE [Notlarimiz] ALTER COLUMN [Id] COUNTER;
+  ALTER TABLE [Notlarimiz] ADD COLUMN [Program] VARCHAR(50);
+  ALTER TABLE [Notlarimiz] ALTER COLUMN [Program] VARCHAR(50);
+  ALTER TABLE [Notlarimiz] ADD COLUMN [Bolum] VARCHAR(50);
+  ALTER TABLE [Notlarimiz] ALTER COLUMN [Bolum] VARCHAR(50);
+  ALTER TABLE [Notlarimiz] ADD COLUMN [Key] INTEGER;
+  ALTER TABLE [Notlarimiz] ALTER COLUMN [Key] INTEGER;
+  ALTER TABLE [Notlarimiz] ADD COLUMN [Notumuz] MEMO;
+  ALTER TABLE [Notlarimiz] ALTER COLUMN [Notumuz] MEMO;
+  ALTER TABLE [Notlarimiz] ADD COLUMN [Tarih] DATETIME;
+  ALTER TABLE [Notlarimiz] ALTER COLUMN [Tarih] DATETIME;
+  ALTER TABLE [Notlarimiz] ADD COLUMN [Hatirlatma] DATETIME;
+  ALTER TABLE [Notlarimiz] ALTER COLUMN [Hatirlatma] DATETIME;
+
+CREATE INDEX [Id] ON [Notlarimiz]( [Id] );
+CREATE INDEX [Key] ON [Notlarimiz]( [Key] );
+CREATE UNIQUE INDEX [PrimaryKey] ON [Notlarimiz]( [Id] ) WITH PRIMARY;
+
